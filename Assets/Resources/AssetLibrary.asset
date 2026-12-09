@@ -19,3 +19,21 @@ MonoBehaviour:
     scale: 1
     yRotation: 0
     keepColliders: 1
+  - key: Area.Mountain
+    prefabs:
+    - {fileID: 7792641895311419788, guid: fd50fb6097003fc46820e40d000e94b6, type: 3}
+    scale: 1
+    yRotation: 0
+    keepColliders: 1
+  - key: Area.SpawnArea
+    prefabs:
+    - {fileID: 6257544566640568621, guid: fc62f7572083e104cb0b99d3daef4d12, type: 3}
+    scale: 1
+    yRotation: 0
+    keepColliders: 1
+  - key: Area.World
+    prefabs:
+    - {fileID: 5331045570547671221, guid: 486e7b91995b28a418312d8bb00a50e1, type: 3}
+    scale: 1
+    yRotation: 0
+    keepColliders: 1
