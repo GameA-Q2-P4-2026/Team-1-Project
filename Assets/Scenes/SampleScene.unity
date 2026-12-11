@@ -1285,10 +1285,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroSequence
   playIntro: 1
+  showTitleScreen: 1
   introOrigin: {x: 0, y: -800, z: 0}
   presentsToWrap: 10
   tapAmount: 0.2
   decayPerSecond: 0.1
+  minutesEasy: 30
+  minutesNormal: 22
+  minutesHard: 15
 --- !u!4 &298787406
 Transform:
   m_ObjectHideFlags: 0
@@ -2030,8 +2034,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14be1debdf063e1418d1aa9e39afe558, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrinchVisual
-  grinchName: Grinch
-  modelScale: 0.8
 --- !u!114 &468457453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2806,11 +2808,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeController
   santa: {fileID: 281243942}
   returnPoint: {fileID: 35723201}
+  timeLimitSeconds: 300
   cellSize: 3
   wallHeight: 4
-  mobCount: 8
-  safeCellsAroundStart: 6
-  minMobSpacing: 3
+  grinchWakeDelay: 10
+  grinchStartSpeed: 3.6
+  grinchEndSpeed: 6.2
+  catchDistance: 1.7
+  mouseSensitivity: 2.5
+  jumpscareVolume: 0.8
+  strobeEffects: 1
+  testKey: 289
 --- !u!4 &835542916
 Transform:
   m_ObjectHideFlags: 0
@@ -3601,7 +3609,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -150, y: 90}
+  m_AnchoredPosition: {x: -150, y: -90}
   m_SizeDelta: {x: 220, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1264221162
