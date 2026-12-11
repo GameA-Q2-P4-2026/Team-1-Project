@@ -90,10 +90,14 @@ public class InfiniteWorld : MonoBehaviour
             cam.backgroundColor = fogColor;
         }
 
-        if (bigGround) { BuildGround(groundColor); }
-        if (hills) { BuildHills(groundColor); }
-        if (forest) { BuildForest(); }
-        if (skyDome) { BuildSkyDome(); }
+        // A hand-made outer world in the Asset Library? Use it (fog above still applies).
+        if (AssetLibrary.TrySpawnArea("Area.World") == null)
+        {
+            if (bigGround) { BuildGround(groundColor); }
+            if (hills) { BuildHills(groundColor); }
+            if (forest) { BuildForest(); }
+            if (skyDome) { BuildSkyDome(); }
+        }
 
         Random.state = old;
     }

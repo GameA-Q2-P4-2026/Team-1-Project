@@ -59,13 +59,18 @@ public class SpawnDecor : MonoBehaviour
         SetupLighting();
 
         if (postEffects) { SetupPost(); }
-        if (trees) { BuildTrees(); }
-        if (lampPosts) { BuildLampPosts(); }
-        if (snowman) { BuildSnowman(); }
-        if (gifts) { BuildGifts(); }
-        if (campfire) { BuildCampfire(); }
-        if (signpost) { BuildSign(); }
-        if (drifts) { BuildDrifts(); }
+
+        // Hand-made start area in the Asset Library? Use it (lighting above still applies).
+        if (AssetLibrary.TrySpawnArea("Area.SpawnArea") == null)
+        {
+            if (trees) { BuildTrees(); }
+            if (lampPosts) { BuildLampPosts(); }
+            if (snowman) { BuildSnowman(); }
+            if (gifts) { BuildGifts(); }
+            if (campfire) { BuildCampfire(); }
+            if (signpost) { BuildSign(); }
+            if (drifts) { BuildDrifts(); }
+        }
 
         Random.state = old;
     }
@@ -609,6 +614,12 @@ public class SpawnDecor : MonoBehaviour
         face.y = 0f;
         face.Normalize();
         Vector3 side = Vector3.Cross(Vector3.up, face);
+
+        // Artist snowman model? Use it instead of the spheres.
+        if (AssetLibrary.TrySpawn("Snowman", g, p, Quaternion.LookRotation(face, Vector3.up)) != null)
+        {
+            return;
+        }
 
         Vector3 bottom = p + Vector3.up * 0.8f;
         Vector3 middle = p + Vector3.up * 2.1f;

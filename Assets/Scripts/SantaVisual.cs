@@ -61,6 +61,7 @@ public class SantaVisual : MonoBehaviour
         }
 
         Build();
+        UseArtistModel();
         lastPos = santa.transform.position;
         visualYaw = santa.transform.eulerAngles.y;
     }
@@ -70,6 +71,47 @@ public class SantaVisual : MonoBehaviour
         if (root != null)
         {
             Destroy(root.gameObject);
+        }
+    }
+
+    // ---------- Artist model (optional) ----------
+
+    private Animator artAnimator;
+    private bool artHasSpeed;
+
+    // If an artist filled the "Santa" slot in the Asset Library, hide the
+    // code-built Santa and show their model. Build the model about 3 units
+    // tall with the feet at 0 and facing +Z. The code still moves, turns and
+    // seats it. If the model has an Animator with a float called "Speed",
+    // it gets Santa's walking speed so walk/idle animations can play.
+    private void UseArtistModel()
+    {
+        GameObject art = AssetLibrary.TrySpawn("Santa", body, body.position, body.rotation);
+
+        if (art == null)
+        {
+            return;
+        }
+
+        foreach (Renderer r in root.GetComponentsInChildren<Renderer>())
+        {
+            if (!r.transform.IsChildOf(art.transform))
+            {
+                r.enabled = false;
+            }
+        }
+
+        artAnimator = art.GetComponentInChildren<Animator>();
+
+        if (artAnimator != null)
+        {
+            foreach (AnimatorControllerParameter p in artAnimator.parameters)
+            {
+                if (p.name == "Speed" && p.type == AnimatorControllerParameterType.Float)
+                {
+                    artHasSpeed = true;
+                }
+            }
         }
     }
 
@@ -205,6 +247,11 @@ public class SantaVisual : MonoBehaviour
         if (speed > 20f)
         {
             speed = 0f;   // teleport, not walking
+        }
+
+        if (artHasSpeed)
+        {
+            artAnimator.SetFloat("Speed", speed);
         }
 
         // Face where Santa walks, or face the Grinch during the fight
