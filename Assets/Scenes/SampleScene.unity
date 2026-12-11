@@ -415,7 +415,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0612a9a1bf8363e4f9e1ce870d292165, type: 2}
+  - {fileID: 2100000, guid: 67b81dbedddc0c14cb8e0d6947ccfa59, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1285,10 +1285,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroSequence
   playIntro: 1
+  showTitleScreen: 1
   introOrigin: {x: 0, y: -800, z: 0}
   presentsToWrap: 10
   tapAmount: 0.2
   decayPerSecond: 0.1
+  minutesEasy: 30
+  minutesNormal: 22
+  minutesHard: 15
 --- !u!4 &298787406
 Transform:
   m_ObjectHideFlags: 0
@@ -1864,6 +1868,7 @@ Transform:
   - {fileID: 1504968075}
   - {fileID: 2055173518}
   - {fileID: 1777170961}
+  - {fileID: 929792848}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &468457446
@@ -2030,8 +2035,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14be1debdf063e1418d1aa9e39afe558, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrinchVisual
-  grinchName: Grinch
-  modelScale: 0.8
 --- !u!114 &468457453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2806,11 +2809,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeController
   santa: {fileID: 281243942}
   returnPoint: {fileID: 35723201}
+  timeLimitSeconds: 300
   cellSize: 3
   wallHeight: 4
-  mobCount: 8
-  safeCellsAroundStart: 6
-  minMobSpacing: 3
+  grinchWakeDelay: 10
+  grinchStartSpeed: 3.6
+  grinchEndSpeed: 6.2
+  catchDistance: 1.7
+  mouseSensitivity: 2.5
+  jumpscareVolume: 0.8
+  strobeEffects: 1
+  testKey: 289
 --- !u!4 &835542916
 Transform:
   m_ObjectHideFlags: 0
@@ -2908,6 +2917,100 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &929792847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 929792848}
+  - component: {fileID: 929792850}
+  - component: {fileID: 929792849}
+  m_Layer: 0
+  m_Name: Terrain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &929792848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929792847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -369, y: -3, z: -593}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 427533792}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!154 &929792849
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929792847}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 15600000, guid: e8f8f2e196848274d861862a244637e5, type: 2}
+  m_EnableTreeColliders: 1
+--- !u!218 &929792850
+Terrain:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929792847}
+  m_Enabled: 1
+  serializedVersion: 6
+  m_TerrainData: {fileID: 15600000, guid: e8f8f2e196848274d861862a244637e5, type: 2}
+  m_TreeDistance: 5000
+  m_TreeBillboardDistance: 50
+  m_TreeCrossFadeLength: 5
+  m_TreeMaximumFullLODCount: 50
+  m_DetailObjectDistance: 80
+  m_DetailObjectDensity: 1
+  m_HeightmapPixelError: 5
+  m_SplatMapDistance: 1000
+  m_HeightmapMinimumLODSimplification: 0
+  m_HeightmapMaximumLOD: 0
+  m_ShadowCastingMode: 2
+  m_DrawHeightmap: 1
+  m_DrawInstanced: 0
+  m_DrawTreesAndFoliage: 1
+  m_StaticShadowCaster: 0
+  m_IgnoreQualitySettings: 0
+  m_ReflectionProbeUsage: 1
+  m_MaterialTemplate: {fileID: 2100000, guid: cd1796aba9af6b641925d89557ee88b7, type: 2}
+  m_BakeLightProbesForTrees: 1
+  m_PreserveTreePrototypeLayers: 0
+  m_DeringLightProbesForTrees: 1
+  m_ReceiveGI: 1
+  m_ScaleInLightmap: 0.0256
+  m_LightmapParameters: {fileID: 15203, guid: 0000000000000000f000000000000000, type: 0}
+  m_GroupingID: 0
+  m_RenderingLayerMask: 1
+  m_AllowAutoConnect: 1
+  m_EnableHeightmapRayTracing: 1
+  m_EnableTreesAndDetailsRayTracing: 0
+  m_EnableHeightmapLODFrustumCulling: 1
+  m_TreeMotionVectorModeOverride: 3
 --- !u!1 &977710805
 GameObject:
   m_ObjectHideFlags: 0
@@ -5431,7 +5534,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: cd1796aba9af6b641925d89557ee88b7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5471,13 +5574,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1671837381}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
-  m_LocalPosition: {x: 0, y: 10, z: -55}
+  m_LocalRotation: {x: 0.14223343, y: -0, z: -0, w: 0.9898332}
+  m_LocalPosition: {x: 0, y: 10, z: -57.5}
   m_LocalScale: {x: 20, y: 1, z: 80}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 15, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 16.354, y: 0, z: 0}
 --- !u!1 &1689744735
 GameObject:
   m_ObjectHideFlags: 0

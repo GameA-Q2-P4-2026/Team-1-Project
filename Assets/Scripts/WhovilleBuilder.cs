@@ -62,6 +62,12 @@ public class WhovilleBuilder : MonoBehaviour
             litShader = Shader.Find("Standard");
         }
 
+        // A whole hand-made Whoville in the Asset Library? Use it, build nothing.
+        if (AssetLibrary.TrySpawnArea("Area.Whoville") != null)
+        {
+            yield break;
+        }
+
         if (!FindPlatform())
         {
             yield break;
@@ -661,6 +667,11 @@ public class WhovilleBuilder : MonoBehaviour
         float floorY = 0.2f;
         float side = (index % 2 == 0) ? 1f : -1f;
 
+        // Everything from here to the wreath is the house "shell".
+        // If an artist made a house model, the shell is still built (for its
+        // colliders) but hidden, and the artist's model is shown instead.
+        int shellStart = h.childCount;
+
         // Floor and ceiling
         Prim(PrimitiveType.Cube, h, new Vector3(0f, 0.1f, 0f), new Vector3(w + 0.3f, 0.2f, d + 0.3f), wood);
         Prim(PrimitiveType.Cube, h, new Vector3(0f, floorY + H + 0.1f, 0f), new Vector3(w, 0.2f, d), mWall);
@@ -745,6 +756,26 @@ public class WhovilleBuilder : MonoBehaviour
             }
 
             Prim(PrimitiveType.Sphere, h, new Vector3(0f, floorY + doorH + lh * 0.5f - 0.3f, d * 0.5f + 0.15f), Vector3.one * 0.16f, Mat(new Color(0.85f, 0.1f, 0.12f)));
+        }
+
+        // Artist house model? "House_<Name>" wins over the general "House" slot.
+        int shellEnd = h.childCount;
+        GameObject art = AssetLibrary.TrySpawn("House_" + label, h, pos, rot, 1f, index);
+
+        if (art == null)
+        {
+            art = AssetLibrary.TrySpawn("House", h, pos, rot, 1f, index);
+        }
+
+        if (art != null)
+        {
+            for (int c = shellStart; c < shellEnd; c++)
+            {
+                foreach (Renderer r in h.GetChild(c).GetComponentsInChildren<Renderer>())
+                {
+                    r.enabled = false;
+                }
+            }
         }
 
         // Inside: rug, bed, and the sleeping Who

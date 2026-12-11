@@ -98,6 +98,14 @@ public class MountainBuilder : MonoBehaviour
         }
 
         HideOldStuff();
+
+        // A whole hand-made mountain in the Asset Library? Use it, build nothing.
+        // Its Level Markers place the spawns, doors, Grinch and UpPoints.
+        if (AssetLibrary.TrySpawnArea("Area.Mountain") != null)
+        {
+            return;
+        }
+
         BuildTerrain();
         BuildPines();
         BuildCave();
